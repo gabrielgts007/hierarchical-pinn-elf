@@ -22,6 +22,19 @@ CHANNELS = ["pi_pi_star", "C_C", "C_O", "M_O"]
 
 # Hierarchy constraints: enforce k_left > k_right  (left degrades faster)
 # Edit as you prefer; if you are unsure, keep only C_O > C_C (more defensible).
+# =========================
+# HIERARCHICAL PRIOR (from hierarchical degradation model)
+# =========================
+# IMPORTANT:
+# The "hierarchy" used here is a physics-informed PRIOR (regularization),
+# not the full hierarchical global-integrity model (F/F0) from our paper.
+# We impose these constraints because F/F0 is not experimentally observed
+# in the current dataset, so alpha/beta cannot be uniquely identified.
+#
+# The ordering/constraints below are derived from the hierarchical degradation
+# model and bond-resolved trends reported in our manuscript:
+# G. T. dos Santos, R. dos Reis, V. Dravid, "Hierarchical Bond Degradation in MOFs Under Electron irradiation", manuscript under review.
+
 HIERARCHY = [
     ("C_O", "C_C"),
     # ("M_O", "C_C"),   # uncomment if you want
@@ -282,3 +295,4 @@ plt.savefig(os.path.join(OUTDIR, "heatmap_C_vs_dose.png"), dpi=300)
 plt.close()
 
 print("\nDONE. Outputs in:", OUTDIR)
+
