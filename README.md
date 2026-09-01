@@ -1,16 +1,16 @@
-# Hierarchical PINN for Bond Degradation in MOFs Under Electron Irradiation
+# Hierarchical PINN for Dose-Dependent Spectral Degradation in MOFs Under Electron Irradiation
 
-Physics-Informed Neural Network (PINN) for predicting bond-level structural degradation in Metal-Organic Frameworks (MOFs) under electron irradiation, using low-loss EELS data with hierarchical constraints.
+Physics-Informed Neural Network (PINN) for modeling dose-dependent spectral degradation in Metal-Organic Frameworks (MOFs) under electron irradiation, using low-loss EELS data with hierarchical constraints.
 
 ## Overview
 
-This project implements a **hierarchical PINN** that learns dose-dependent integrity trajectories for four bond types (π-π*, C-C, C-O, M-O) in MOFs, constrained by physics-based degradation hierarchies and trained via multi-phase optimization.
+This project implements a hierarchical PINN that learns dose-dependent latent integrity trajectories for four low-loss spectral windows (π-π*, C-C, C-O, M-O) in MOFs, constrained by physics-based priors and trained via multi-phase optimization.
 
 ### Key Features
 
 - **Modified MLP Architecture**: U-V skip connections for improved gradient flow
-- **Fourier Features**: Overcomes spectral bias for sharp degradation transitions
-- **Hierarchical Constraints**: C-O bonds degrade faster than C-C (physics-informed priors)
+- **Fourier Features**: Overcomes spectral bias
+- **Hierarchical Constraints**: single soft pairwise prior `k_C-O ≥ k_C-C` on the apparent degradation rates 
 - **Causal Training**: Early-dose physics enforced first via exponential ε-weighting
 - **Adaptive Loss Weighting**: Dynamic rebalancing via inverse loss-ratio method
 - **Uncertainty Quantification**: Ensemble of 5 models for epistemic error estimates
@@ -38,7 +38,7 @@ This project implements a **hierarchical PINN** that learns dose-dependent integ
 
 The trained model uses:
 
-- **Channels**: π-π*, C-C, C-O, M-O bonds
+- **Channels**: π-π*, C-C, C-O, M-O spectral windows
 - **Hierarchy**: C-O → C-C (causal ordering in degradation)
 - **Architecture**: Modified MLP + Fourier features
 - **Training**: 10,000 Adam (warmup=500) + 2,000 L-BFGS
@@ -49,7 +49,7 @@ The trained model uses:
 
 ## Physics-Informed Hierarchical Constraints
 
-The hierarchical penalties implemented in this PINN are not arbitrary. They are directly informed by a previously developed hierarchical degradation model, where bond-specific damage pathways and relative stabilities were quantified based on low-loss EELS analysis.
+The hierarchical penalty implemented in this PINN is not arbitrary. It encodes the expectation that the carboxylate-associated window degrades no more slowly than the aromatic C-C window, introduced as a physics-informed prior rather than a learned parameter.
 
 These constraints are introduced as **physics-informed priors** rather than learned parameters, stabilizing the inference of dose-dependent bond integrity trajectories.
 
@@ -60,4 +60,4 @@ These constraints are introduced as **physics-informed priors** rather than lear
 
 ## Citation
 
-G. T. dos Santos, R. dos Reis, and V. Dravid, *Hierarchical Bond Degradation of MOFs Under Electron Irradiation*, manuscript under review.
+G. T. dos Santos, R. dos Reis, and V. P. Dravid, *Physics-Constrained Learning of Dose-Dependent Spectral Degradation in Metal-Organic Frameworks from In Situ Low-Loss EELS*, **APL Materials** (2026). DOI: [10.1063/5.0342950](https://doi.org/10.1063/5.0342950)
